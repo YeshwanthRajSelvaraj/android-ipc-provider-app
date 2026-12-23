@@ -2,24 +2,38 @@
 
 Share records across two application processes through a ContentProvider contract.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/content-provider-android-app/releases/tag/debug-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-ipc-content-provider/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
 A content URI identifies data exposed by a provider. Android routes a resolver request to the owning process.
 
 ```mermaid
-flowchart TD
-    A["Provider form"] -->|User Input / Trigger| B["SQLite and ContentProvider"]
-    B -->|Validation & Processing| C["ContentResolver query across Binder"]
-    C -->|Persistence / System Output| D["Client record list"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
-    class A input
-    class B,C core
-    class D result
+flowchart LR
+    subgraph PApp["ProviderApp Process"]
+        PUI["Provider MainActivity"]
+        CP["StudentContentProvider"]
+        PDB["DatabaseHelper (SQLite)"]
+    end
+    subgraph IPC["Android Binder IPC"]
+        URI["content:// Authority URI"]
+        CR["ContentResolver"]
+    end
+    subgraph CApp["ClientApp Process"]
+        CUI["Client MainActivity"]
+    end
+    PUI --> CP --> PDB
+    CUI --> CR -->|query / update| URI -->|Binder| CP
 ```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Java 21 |
+| **UI Framework** | XML + Material Components (Dual APK) |
+| **Core APIs & Libraries** | ContentProvider, ContentResolver, UriMatcher, SQLiteOpenHelper, Binder IPC |
+| **Build System** | Gradle Kotlin DSL + JDK 21 |
 
 ## Annotated UI Walkthrough
 
@@ -45,24 +59,24 @@ Each numbered red circle highlights the interactive component and its role in th
 | **2** | Queried Records | Renders rows returned by ProviderApp over Android Binder IPC. |
 
 
-## Build and install
+## Build and Install
 
-Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+Use **JDK 21**, Android Studio, and an Android SDK with the target platform installed. Gradle downloads dependencies automatically on the first build, and no API key is required for the default build.
 
 | Module | Application ID | Minimum API | Compile API | Source |
 |---|---|---|---|---|
-| ProviderApp | `com.example.providerapp` | 24 | 36.1 | [Java](ProviderApp/src/main/java) |
-| ClientApp | `com.example.clientapp` | 24 | 36.1 | [Java](ClientApp/src/main/java) |
+| `ProviderApp` | `com.example.providerapp` | 24 | 36.1 | [Java](ProviderApp/src/main/java) |
+| `ClientApp` | `com.example.clientapp` | 24 | 36.1 | [Java](ClientApp/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/content-provider-android-app.git
-cd content-provider-android-app
+git clone https://github.com/YeshwanthRajSelvaraj/android-ipc-content-provider.git
+cd android-ipc-content-provider
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r ProviderApp/build/outputs/apk/debug/ProviderApp-debug.apk
 adb install -r ClientApp/build/outputs/apk/debug/ClientApp-debug.apk
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
+On Windows, use `gradlew.bat` instead of `./gradlew`. Connect a physical device or boot an emulator before running `adb`.
 
 ## End-to-End Verification
 
@@ -70,6 +84,8 @@ Install both APKs. Insert Iris, REC-404, Systems in ProviderApp. In ClientApp fe
 
 ### Verification Checklist
 
-Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+- Record the Android API level, granted runtime permissions, test inputs, expected outcome, and observed behavior.
+- Restart the activity or process to confirm state persistence where applicable.
+- Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
