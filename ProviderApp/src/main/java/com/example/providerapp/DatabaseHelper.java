@@ -12,13 +12,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String TABLE_STUDENTS = "students";
     public static final String COL_ID = "_id";
     public static final String COL_NAME = "name";
-    public static final String COL_ROLL_NO = "roll_no";
+    public static final String COL_RECORD_ID = "record_id";
     public static final String COL_DEPARTMENT = "department";
 
     private static final String CREATE_TABLE_STUDENTS = "CREATE TABLE " + TABLE_STUDENTS + " ("
             + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
             + COL_NAME + " TEXT NOT NULL, "
-            + COL_ROLL_NO + " TEXT NOT NULL UNIQUE, "
+            + COL_RECORD_ID + " TEXT NOT NULL UNIQUE, "
             + COL_DEPARTMENT + " TEXT NOT NULL);";
 
     public DatabaseHelper(Context context) {

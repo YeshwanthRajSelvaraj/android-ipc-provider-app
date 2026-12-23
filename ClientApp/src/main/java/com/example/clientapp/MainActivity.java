@@ -21,10 +21,10 @@ public class MainActivity extends AppCompatActivity {
     // Columns corresponding to provider's schema
     public static final String COL_ID = "_id";
     public static final String COL_NAME = "name";
-    public static final String COL_ROLL_NO = "roll_no";
+    public static final String COL_RECORD_ID = "record_id";
     public static final String COL_DEPARTMENT = "department";
 
-    private EditText etClientName, etClientRollNo, etClientDept;
+    private EditText etClientName, etClientRecordId, etClientDept;
     private Button btnClientInsert, btnClientFetch, btnClientUpdate, btnClientDelete;
     private TextView tvClientDisplay;
 
@@ -34,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         etClientName = findViewById(R.id.etClientName);
-        etClientRollNo = findViewById(R.id.etClientRollNo);
+        etClientRecordId = findViewById(R.id.etClientRecordId);
         etClientDept = findViewById(R.id.etClientDept);
 
         btnClientInsert = findViewById(R.id.btnClientInsert);
@@ -54,17 +54,17 @@ public class MainActivity extends AppCompatActivity {
 
     private void insertStudentFromClient() {
         String name = etClientName.getText().toString().trim();
-        String rollNo = etClientRollNo.getText().toString().trim();
+        String recordId = etClientRecordId.getText().toString().trim();
         String dept = etClientDept.getText().toString().trim();
 
-        if (name.isEmpty() || rollNo.isEmpty() || dept.isEmpty()) {
-            Toast.makeText(this, "Please provide Name, Roll No, and Dept", Toast.LENGTH_SHORT).show();
+        if (name.isEmpty() || recordId.isEmpty() || dept.isEmpty()) {
+            Toast.makeText(this, "Please provide Name, Record ID, and Dept", Toast.LENGTH_SHORT).show();
             return;
         }
 
         ContentValues values = new ContentValues();
         values.put(COL_NAME, name);
-        values.put(COL_ROLL_NO, rollNo);
+        values.put(COL_RECORD_ID, recordId);
         values.put(COL_DEPARTMENT, dept);
 
         try {
@@ -97,11 +97,11 @@ public class MainActivity extends AppCompatActivity {
                     count++;
                     int id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID));
                     String name = cursor.getString(cursor.getColumnIndexOrThrow(COL_NAME));
-                    String rollNo = cursor.getString(cursor.getColumnIndexOrThrow(COL_ROLL_NO));
+                    String recordId = cursor.getString(cursor.getColumnIndexOrThrow(COL_RECORD_ID));
                     String dept = cursor.getString(cursor.getColumnIndexOrThrow(COL_DEPARTMENT));
 
-                    sb.append(String.format("[%d] ID: %d | Roll No: %s\n     Name: %s\n     Department: %s\n\n",
-                            count, id, rollNo, name, dept));
+                    sb.append(String.format("[%d] ID: %d | Record ID: %s\n     Name: %s\n     Department: %s\n\n",
+                            count, id, recordId, name, dept));
                 } while (cursor.moveToNext());
                 cursor.close();
                 tvClientDisplay.setText(sb.toString());
@@ -117,12 +117,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateStudentFromClient() {
-        String rollNo = etClientRollNo.getText().toString().trim();
+        String recordId = etClientRecordId.getText().toString().trim();
         String dept = etClientDept.getText().toString().trim();
         String name = etClientName.getText().toString().trim();
 
-        if (rollNo.isEmpty()) {
-            Toast.makeText(this, "Enter Roll No of the student to update", Toast.LENGTH_SHORT).show();
+        if (recordId.isEmpty()) {
+            Toast.makeText(this, "Enter Record ID of the student to update", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -139,8 +139,8 @@ public class MainActivity extends AppCompatActivity {
             int rows = getContentResolver().update(
                     CONTENT_URI,
                     values,
-                    COL_ROLL_NO + " = ?",
-                    new String[]{rollNo}
+                    COL_RECORD_ID + " = ?",
+                    new String[]{recordId}
             );
 
             if (rows > 0) {
@@ -148,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
                 clearInputs();
                 fetchStudentsFromProvider();
             } else {
-                Toast.makeText(this, "No record found with Roll No: " + rollNo, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No record found with Record ID: " + recordId, Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Toast.makeText(this, "Update error: " + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -156,18 +156,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void deleteStudentFromClient() {
-        String rollNo = etClientRollNo.getText().toString().trim();
+        String recordId = etClientRecordId.getText().toString().trim();
 
-        if (rollNo.isEmpty()) {
-            Toast.makeText(this, "Enter Roll No of the student to delete", Toast.LENGTH_SHORT).show();
+        if (recordId.isEmpty()) {
+            Toast.makeText(this, "Enter Record ID of the student to delete", Toast.LENGTH_SHORT).show();
             return;
         }
 
         try {
             int rows = getContentResolver().delete(
                     CONTENT_URI,
-                    COL_ROLL_NO + " = ?",
-                    new String[]{rollNo}
+                    COL_RECORD_ID + " = ?",
+                    new String[]{recordId}
             );
 
             if (rows > 0) {
@@ -175,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
                 clearInputs();
                 fetchStudentsFromProvider();
             } else {
-                Toast.makeText(this, "No record found with Roll No: " + rollNo, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No record found with Record ID: " + recordId, Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Toast.makeText(this, "Delete error: " + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -184,7 +184,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void clearInputs() {
         etClientName.setText("");
-        etClientRollNo.setText("");
+        etClientRecordId.setText("");
         etClientDept.setText("");
         etClientName.requestFocus();
     }

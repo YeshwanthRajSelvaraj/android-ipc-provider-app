@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etName, etRollNo, etDept;
+    private EditText etName, etRecordId, etDept;
     private Button btnInsert, btnLoad, btnClear;
     private TextView tvDisplay;
 
@@ -23,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         etName = findViewById(R.id.etName);
-        etRollNo = findViewById(R.id.etRollNo);
+        etRecordId = findViewById(R.id.etRecordId);
         etDept = findViewById(R.id.etDept);
         btnInsert = findViewById(R.id.btnInsert);
         btnLoad = findViewById(R.id.btnLoad);
@@ -40,17 +40,17 @@ public class MainActivity extends AppCompatActivity {
 
     private void insertStudent() {
         String name = etName.getText().toString().trim();
-        String rollNo = etRollNo.getText().toString().trim();
+        String recordId = etRecordId.getText().toString().trim();
         String dept = etDept.getText().toString().trim();
 
-        if (name.isEmpty() || rollNo.isEmpty() || dept.isEmpty()) {
+        if (name.isEmpty() || recordId.isEmpty() || dept.isEmpty()) {
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
         ContentValues values = new ContentValues();
         values.put(DatabaseHelper.COL_NAME, name);
-        values.put(DatabaseHelper.COL_ROLL_NO, rollNo);
+        values.put(DatabaseHelper.COL_RECORD_ID, recordId);
         values.put(DatabaseHelper.COL_DEPARTMENT, dept);
 
         try {
@@ -78,11 +78,11 @@ public class MainActivity extends AppCompatActivity {
             do {
                 int id = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID));
                 String name = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_NAME));
-                String rollNo = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ROLL_NO));
+                String recordId = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_RECORD_ID));
                 String dept = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_DEPARTMENT));
 
                 builder.append(String.format("ID: %d | Roll: %s\nName: %s\nDept: %s\n------------------------\n",
-                        id, rollNo, name, dept));
+                        id, recordId, name, dept));
             } while (cursor.moveToNext());
             cursor.close();
             tvDisplay.setText(builder.toString());
@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void clearInputs() {
         etName.setText("");
-        etRollNo.setText("");
+        etRecordId.setText("");
         etDept.setText("");
         etName.requestFocus();
     }
