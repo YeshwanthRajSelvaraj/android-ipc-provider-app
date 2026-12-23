@@ -1,0 +1,38 @@
+package com.example.providerapp;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+
+    public static final String DATABASE_NAME = "student_db";
+    public static final int DATABASE_VERSION = 1;
+
+    public static final String TABLE_STUDENTS = "students";
+    public static final String COL_ID = "_id";
+    public static final String COL_NAME = "name";
+    public static final String COL_ROLL_NO = "roll_no";
+    public static final String COL_DEPARTMENT = "department";
+
+    private static final String CREATE_TABLE_STUDENTS = "CREATE TABLE " + TABLE_STUDENTS + " ("
+            + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + COL_NAME + " TEXT NOT NULL, "
+            + COL_ROLL_NO + " TEXT NOT NULL UNIQUE, "
+            + COL_DEPARTMENT + " TEXT NOT NULL);";
+
+    public DatabaseHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL(CREATE_TABLE_STUDENTS);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_STUDENTS);
+        onCreate(db);
+    }
+}
