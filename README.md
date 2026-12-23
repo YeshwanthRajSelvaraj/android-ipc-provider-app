@@ -2,7 +2,7 @@
 
 Share records across two application processes through a ContentProvider contract.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-ipc-content-provider/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-ipc-provider-app/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -69,8 +69,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `ClientApp` | `com.example.clientapp` | 24 | 36.1 | [Java](ClientApp/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-ipc-content-provider.git
-cd android-ipc-content-provider
+git clone https://github.com/YeshwanthRajSelvaraj/android-ipc-provider-app.git
+cd android-ipc-provider-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r ProviderApp/build/outputs/apk/debug/ProviderApp-debug.apk
 adb install -r ClientApp/build/outputs/apk/debug/ClientApp-debug.apk
