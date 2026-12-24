@@ -89,3 +89,7 @@ Install both APKs. Insert Iris, REC-404, Systems in ProviderApp. In ClientApp fe
 - Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
